@@ -1,0 +1,332 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Space+Grotesk:wght@400;500;600&display=swap");
+
+:root {
+  --bg-1: #f6efe6;
+  --bg-2: #efe6ff;
+  --bg-3: #ffe6cf;
+  --ink-1: #1e1b18;
+  --ink-2: #5a524c;
+  --accent: #f35b3c;
+  --accent-2: #1f9ea5;
+  --card: rgba(255, 255, 255, 0.78);
+  --shadow: 0 24px 60px rgba(17, 12, 7, 0.18);
+  --radius-lg: 28px;
+  --radius-sm: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink-1);
+  background: linear-gradient(120deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+  position: relative;
+  overflow-x: hidden;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(243, 91, 60, 0.2), transparent 40%),
+    radial-gradient(circle at 90% 20%, rgba(31, 158, 165, 0.2), transparent 45%),
+    radial-gradient(circle at 60% 90%, rgba(241, 177, 64, 0.18), transparent 50%);
+  filter: blur(20px);
+  z-index: -2;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.logo-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(243, 91, 60, 0.2);
+}
+
+.tag {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.card {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.card-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.8), transparent 60%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hidden {
+  display: none;
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(32px, 4vw, 44px);
+}
+
+h2 {
+  font-size: clamp(28px, 3vw, 36px);
+}
+
+p {
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.progress-label {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.progress-track {
+  width: min(420px, 70vw);
+  height: 8px;
+  background: rgba(30, 27, 24, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.4s ease;
+}
+
+.score {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(31, 158, 165, 0.14);
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.question-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.question {
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 600;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.option {
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  transition: transform 0.2s ease, border 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 20px rgba(17, 12, 7, 0.08);
+  animation: floatIn 0.35s ease both;
+}
+
+.option span {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: rgba(31, 158, 165, 0.12);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  color: var(--accent-2);
+}
+
+.option:hover {
+  transform: translateY(-2px);
+  border-color: rgba(31, 158, 165, 0.4);
+}
+
+.option.correct {
+  border-color: rgba(31, 158, 165, 0.8);
+  background: rgba(31, 158, 165, 0.12);
+}
+
+.option.incorrect {
+  border-color: rgba(243, 91, 60, 0.8);
+  background: rgba(243, 91, 60, 0.1);
+}
+
+.option.disabled {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: white;
+  box-shadow: 0 12px 24px rgba(31, 158, 165, 0.25);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(30, 27, 24, 0.2);
+  color: var(--ink-1);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.result-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 10px 20px rgba(17, 12, 7, 0.08);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.result-card span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-2);
+}
+
+.foot {
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .card {
+    padding: 28px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen {
+  animation: floatIn 0.4s ease;
+}

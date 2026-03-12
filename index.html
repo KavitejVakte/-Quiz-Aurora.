@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Aurora</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient"></div>
+    <main class="app" aria-live="polite">
+      <header class="brand">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <span>Quiz Aurora</span>
+        </div>
+        <div class="tag">Make every answer feel cinematic</div>
+      </header>
+
+      <section class="card" id="quiz-card">
+        <div class="card-glow"></div>
+
+        <div class="screen" id="start-screen">
+          <div class="eyebrow">Interactive Quiz</div>
+          <h1>Prove your brilliance in 6 bold questions.</h1>
+          <p>
+            Choose the best answer, build momentum, and finish with a score that
+            looks as good as it feels.
+          </p>
+          <button class="btn primary" id="start-btn">Start the Quiz</button>
+        </div>
+
+        <div class="screen hidden" id="quiz-screen">
+          <div class="top-row">
+            <div class="progress">
+              <div class="progress-label" id="progress-label">Question 1 of 6</div>
+              <div class="progress-track">
+                <div class="progress-bar" id="progress-bar"></div>
+              </div>
+            </div>
+            <div class="score" id="score-pill">Score: 0</div>
+          </div>
+
+          <div class="question-block">
+            <div class="question" id="question-text">Question text</div>
+            <div class="options" id="options"></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn ghost" id="skip-btn">Skip</button>
+            <button class="btn primary" id="next-btn" disabled>Next</button>
+          </div>
+        </div>
+
+        <div class="screen hidden" id="result-screen">
+          <div class="eyebrow">Final Score</div>
+          <h2 id="result-title">You scored 0/6</h2>
+          <p id="result-message">
+            Precision, creativity, and composure. That is how you finish strong.
+          </p>
+          <div class="result-grid" id="result-grid"></div>
+          <button class="btn primary" id="restart-btn">Play Again</button>
+        </div>
+      </section>
+
+      <footer class="foot">
+        Crafted with intent. Powered by clean HTML, CSS, and JavaScript.
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
